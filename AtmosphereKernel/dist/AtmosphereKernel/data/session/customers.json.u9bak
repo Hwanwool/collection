@@ -1,0 +1,273 @@
+{
+  "Earnings": {
+    "营业额": 5.0,
+    "好感": 2.0
+  },
+  "Turnover": 5.0,
+  "Customers": [
+    {
+      "Id": "C1",
+      "X": 3,
+      "Y": 6,
+      "InitX": 9,
+      "InitY": 9,
+      "Radius": 5,
+      "Vector": {
+        "拥挤": -5.0,
+        "纵饮": 8.0
+      },
+      "InitVector": {
+        "拥挤": -5.0,
+        "纵饮": 8.0
+      },
+      "Speed": 1,
+      "TargetX": 0,
+      "TargetY": 8,
+      "StallFrames": null,
+      "InteractionId": null,
+      "InteractionSchemeIndex": null,
+      "InteractionRemaining": null,
+      "PendingStall": null
+    },
+    {
+      "Id": "C2",
+      "X": 7,
+      "Y": 2,
+      "InitX": 9,
+      "InitY": 9,
+      "Radius": 4,
+      "Vector": {
+        "拥挤": -3.0,
+        "纵饮": 2.0
+      },
+      "InitVector": {
+        "拥挤": -3.0,
+        "纵饮": 2.0
+      },
+      "Speed": 1,
+      "TargetX": 7,
+      "TargetY": 1,
+      "StallFrames": null,
+      "InteractionId": null,
+      "InteractionSchemeIndex": null,
+      "InteractionRemaining": null,
+      "PendingStall": null
+    },
+    {
+      "Id": "C3",
+      "X": 6,
+      "Y": 9,
+      "InitX": 9,
+      "InitY": 9,
+      "Radius": 4,
+      "Vector": {
+        "拥挤": -4.0,
+        "纵饮": 3.0
+      },
+      "InitVector": {
+        "拥挤": -4.0,
+        "纵饮": 3.0
+      },
+      "Speed": 2,
+      "TargetX": null,
+      "TargetY": null,
+      "StallFrames": null,
+      "InteractionId": null,
+      "InteractionSchemeIndex": null,
+      "InteractionRemaining": null,
+      "PendingStall": 1
+    },
+    {
+      "Id": "C4",
+      "X": 9,
+      "Y": 2,
+      "InitX": 9,
+      "InitY": 9,
+      "Radius": 5,
+      "Vector": {
+        "拥挤": -3.0,
+        "纵饮": 4.0
+      },
+      "InitVector": {
+        "拥挤": -3.0,
+        "纵饮": 4.0
+      },
+      "Speed": 1,
+      "TargetX": 9,
+      "TargetY": 1,
+      "StallFrames": null,
+      "InteractionId": null,
+      "InteractionSchemeIndex": null,
+      "InteractionRemaining": null,
+      "PendingStall": null
+    },
+    {
+      "Id": "C5",
+      "X": 6,
+      "Y": 2,
+      "InitX": 9,
+      "InitY": 9,
+      "Radius": 5,
+      "Vector": {
+        "拥挤": -5.0,
+        "纵饮": 5.0
+      },
+      "InitVector": {
+        "拥挤": -5.0,
+        "纵饮": 5.0
+      },
+      "Speed": 2,
+      "TargetX": null,
+      "TargetY": null,
+      "StallFrames": null,
+      "InteractionId": "主吧台",
+      "InteractionSchemeIndex": 0,
+      "InteractionRemaining": 2,
+      "PendingStall": null
+    },
+    {
+      "Id": "C6",
+      "X": 5,
+      "Y": 9,
+      "InitX": 9,
+      "InitY": 9,
+      "Radius": 5,
+      "Vector": {
+        "拥挤": -4.0,
+        "纵饮": 6.0
+      },
+      "InitVector": {
+        "拥挤": -4.0,
+        "纵饮": 6.0
+      },
+      "Speed": 1,
+      "TargetX": null,
+      "TargetY": null,
+      "StallFrames": null,
+      "InteractionId": null,
+      "InteractionSchemeIndex": null,
+      "InteractionRemaining": null,
+      "PendingStall": 1
+    },
+    {
+      "Id": "C7",
+      "X": 3,
+      "Y": 3,
+      "InitX": 9,
+      "InitY": 9,
+      "Radius": 6,
+      "Vector": {
+        "拥挤": -6.0,
+        "纵饮": 4.0
+      },
+      "InitVector": {
+        "拥挤": -6.0,
+        "纵饮": 7.0
+      },
+      "Speed": 2,
+      "TargetX": null,
+      "TargetY": null,
+      "StallFrames": null,
+      "InteractionId": null,
+      "InteractionSchemeIndex": null,
+      "InteractionRemaining": null,
+      "PendingStall": null
+    },
+    {
+      "Id": "C8",
+      "X": 4,
+      "Y": 2,
+      "InitX": 9,
+      "InitY": 9,
+      "Radius": 6,
+      "Vector": {
+        "拥挤": -5.0,
+        "纵饮": 8.0
+      },
+      "InitVector": {
+        "拥挤": -5.0,
+        "纵饮": 8.0
+      },
+      "Speed": 1,
+      "TargetX": 3,
+      "TargetY": 0,
+      "StallFrames": null,
+      "InteractionId": null,
+      "InteractionSchemeIndex": null,
+      "InteractionRemaining": null,
+      "PendingStall": null
+    },
+    {
+      "Id": "C9",
+      "X": 6,
+      "Y": 0,
+      "InitX": 9,
+      "InitY": 9,
+      "Radius": 6,
+      "Vector": {
+        "拥挤": -7.0,
+        "纵饮": 9.0
+      },
+      "InitVector": {
+        "拥挤": -7.0,
+        "纵饮": 9.0
+      },
+      "Speed": 2,
+      "TargetX": null,
+      "TargetY": null,
+      "StallFrames": null,
+      "InteractionId": "主吧台",
+      "InteractionSchemeIndex": 0,
+      "InteractionRemaining": 3,
+      "PendingStall": null
+    },
+    {
+      "Id": "C10",
+      "X": 4,
+      "Y": 5,
+      "InitX": 9,
+      "InitY": 9,
+      "Radius": 7,
+      "Vector": {
+        "拥挤": -6.0,
+        "纵饮": 10.0
+      },
+      "InitVector": {
+        "拥挤": -6.0,
+        "纵饮": 10.0
+      },
+      "Speed": 1,
+      "TargetX": 0,
+      "TargetY": 5,
+      "StallFrames": null,
+      "InteractionId": null,
+      "InteractionSchemeIndex": null,
+      "InteractionRemaining": null,
+      "PendingStall": null
+    },
+    {
+      "Id": "C11",
+      "X": 7,
+      "Y": 3,
+      "InitX": 9,
+      "InitY": 9,
+      "Radius": 7,
+      "Vector": {
+        "拥挤": -8.0,
+        "纵饮": 12.0
+      },
+      "InitVector": {
+        "拥挤": -8.0,
+        "纵饮": 12.0
+      },
+      "Speed": 2,
+      "TargetX": 9,
+      "TargetY": 1,
+      "StallFrames": null,
+      "InteractionId": null,
+      "InteractionSchemeIndex": null,
+      "InteractionRemaining": null,
+      "PendingStall": null
+    }
+  ]
+}

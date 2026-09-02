@@ -1,0 +1,519 @@
+{
+  "dimensions": [
+    "情色",
+    "拥挤",
+    "音乐",
+    "酒意",
+    "冒险",
+    "安逸"
+  ],
+  "kernels": null,
+  "mapWidth": 30,
+  "mapHeight": 30,
+  "generators": [
+    {
+      "id": "中央舞台",
+      "range": 14,
+      "rules": [
+        {
+          "element": "Dancer",
+          "dimension": "情色",
+          "weight": 3.0
+        },
+        {
+          "element": "Singer",
+          "dimension": "音乐",
+          "weight": 3.0
+        },
+        {
+          "element": "Character",
+          "dimension": "拥挤",
+          "weight": 1.5
+        }
+      ],
+      "interactions": [
+        {
+          "trigger": {
+            "情色": ">5",
+            "音乐": ">3"
+          },
+          "effect": {
+            "情色": "-2",
+            "音乐": "-1"
+          },
+          "duration": 4,
+          "reward": {
+            "turnover": 40.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "主吧台",
+      "range": 10,
+      "rules": [
+        {
+          "element": "Waiter",
+          "dimension": "酒意",
+          "weight": 3.0
+        },
+        {
+          "element": "Waiter",
+          "dimension": "拥挤",
+          "weight": 1.0
+        }
+      ],
+      "interactions": [
+        {
+          "trigger": {
+            "酒意": ">8"
+          },
+          "effect": {
+            "酒意": "-4",
+            "安逸": "+1"
+          },
+          "duration": 8,
+          "reward": {
+            "turnover": 80.0
+          }
+        },
+        {
+          "trigger": {
+            "酒意": ">3"
+          },
+          "effect": {
+            "酒意": "-2"
+          },
+          "duration": 3,
+          "reward": {
+            "turnover": 30.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "次吧台",
+      "range": 10,
+      "rules": [
+        {
+          "element": "Waiter",
+          "dimension": "酒意",
+          "weight": 2.5
+        }
+      ],
+      "interactions": [
+        {
+          "trigger": {
+            "酒意": ">7"
+          },
+          "effect": {
+            "酒意": "-3",
+            "安逸": "+1"
+          },
+          "duration": 6,
+          "reward": {
+            "turnover": 60.0
+          }
+        },
+        {
+          "trigger": {
+            "酒意": ">3"
+          },
+          "effect": {
+            "酒意": "-2"
+          },
+          "duration": 3,
+          "reward": {
+            "turnover": 30.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "情色区A",
+      "range": 8,
+      "rules": [
+        {
+          "element": "Dancer",
+          "dimension": "情色",
+          "weight": 4.0
+        },
+        {
+          "element": "Character",
+          "dimension": "拥挤",
+          "weight": 1.5
+        }
+      ],
+      "interactions": [
+        {
+          "trigger": {
+            "情色": ">3"
+          },
+          "effect": {
+            "情色": "-2"
+          },
+          "duration": 4,
+          "reward": {
+            "turnover": 40.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "情色区B",
+      "range": 8,
+      "rules": [
+        {
+          "element": "Dancer",
+          "dimension": "情色",
+          "weight": 4.0
+        }
+      ],
+      "interactions": [
+        {
+          "trigger": {
+            "情色": ">2"
+          },
+          "effect": {
+            "情色": "-2"
+          },
+          "duration": 3,
+          "reward": {
+            "turnover": 30.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "音乐台A",
+      "range": 10,
+      "rules": [
+        {
+          "element": "Singer",
+          "dimension": "音乐",
+          "weight": 3.5
+        }
+      ],
+      "interactions": [
+        {
+          "trigger": {
+            "音乐": ">2"
+          },
+          "effect": {
+            "音乐": "-2"
+          },
+          "duration": 3,
+          "reward": {
+            "turnover": 30.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "音乐台B",
+      "range": 10,
+      "rules": [
+        {
+          "element": "Singer",
+          "dimension": "音乐",
+          "weight": 3.5
+        }
+      ],
+      "interactions": [
+        {
+          "trigger": {
+            "音乐": ">2"
+          },
+          "effect": {
+            "音乐": "-2"
+          },
+          "duration": 3,
+          "reward": {
+            "turnover": 30.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "赌桌A",
+      "range": 8,
+      "rules": [
+        {
+          "element": "Gambler",
+          "dimension": "冒险",
+          "weight": 3.0
+        }
+      ],
+      "interactions": [
+        {
+          "trigger": {
+            "冒险": ">3"
+          },
+          "effect": {
+            "冒险": "-2"
+          },
+          "duration": 6,
+          "reward": {
+            "turnover": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "赌桌B",
+      "range": 8,
+      "rules": [
+        {
+          "element": "Gambler",
+          "dimension": "冒险",
+          "weight": 3.0
+        }
+      ],
+      "interactions": [
+        {
+          "trigger": {
+            "冒险": ">3"
+          },
+          "effect": {
+            "冒险": "-2"
+          },
+          "duration": 5,
+          "reward": {
+            "turnover": 50.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "安静区A",
+      "range": 6,
+      "rules": [
+        {
+          "element": "Bouncer",
+          "dimension": "安逸",
+          "weight": 3.0
+        }
+      ],
+      "interactions": [
+        {
+          "trigger": {
+            "安逸": ">9"
+          },
+          "effect": {
+            "安逸": "-4"
+          },
+          "duration": 10,
+          "reward": {}
+        },
+        {
+          "trigger": {
+            "安逸": ">5"
+          },
+          "effect": {
+            "安逸": "-2"
+          },
+          "duration": 4,
+          "reward": {}
+        }
+      ]
+    },
+    {
+      "id": "安静区B",
+      "range": 6,
+      "rules": [
+        {
+          "element": "Bouncer",
+          "dimension": "安逸",
+          "weight": 3.0
+        }
+      ],
+      "interactions": [
+        {
+          "trigger": {
+            "安逸": ">9"
+          },
+          "effect": {
+            "安逸": "-4"
+          },
+          "duration": 10,
+          "reward": {}
+        },
+        {
+          "trigger": {
+            "安逸": ">5"
+          },
+          "effect": {
+            "安逸": "-2"
+          },
+          "duration": 4,
+          "reward": {}
+        }
+      ]
+    },
+    {
+      "id": "酒窖A",
+      "range": 6,
+      "rules": [
+        {
+          "element": "Waiter",
+          "dimension": "酒意",
+          "weight": 4.0
+        }
+      ],
+      "interactions": [
+        {
+          "trigger": {
+            "酒意": ">6",
+            "拥挤": "<-3"
+          },
+          "effect": {
+            "酒意": "-4"
+          },
+          "duration": 6,
+          "reward": {
+            "turnover": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "酒窖B",
+      "range": 6,
+      "rules": [
+        {
+          "element": "Waiter",
+          "dimension": "酒意",
+          "weight": 4.0
+        }
+      ],
+      "interactions": [
+        {
+          "trigger": {
+            "酒意": ">6"
+          },
+          "effect": {
+            "酒意": "-4"
+          },
+          "duration": 6,
+          "reward": {
+            "turnover": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "舞池A",
+      "range": 10,
+      "rules": [
+        {
+          "element": "Dancer",
+          "dimension": "情色",
+          "weight": 2.5
+        },
+        {
+          "element": "Singer",
+          "dimension": "音乐",
+          "weight": 2.5
+        },
+        {
+          "element": "Character",
+          "dimension": "拥挤",
+          "weight": 2.0
+        }
+      ],
+      "interactions": [
+        {
+          "trigger": {
+            "音乐": ">3",
+            "情色": ">3"
+          },
+          "effect": {
+            "情色": "-2",
+            "音乐": "-1"
+          },
+          "duration": 5,
+          "reward": {
+            "turnover": 50.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "舞池B",
+      "range": 10,
+      "rules": [
+        {
+          "element": "Dancer",
+          "dimension": "情色",
+          "weight": 2.5
+        },
+        {
+          "element": "Singer",
+          "dimension": "音乐",
+          "weight": 2.5
+        },
+        {
+          "element": "Character",
+          "dimension": "拥挤",
+          "weight": 2.0
+        }
+      ],
+      "interactions": [
+        {
+          "trigger": {
+            "音乐": ">3",
+            "情色": ">2"
+          },
+          "effect": {
+            "情色": "-2",
+            "音乐": "-1"
+          },
+          "duration": 4,
+          "reward": {
+            "turnover": 40.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "入口",
+      "range": 5,
+      "rules": [
+        {
+          "element": "Character",
+          "dimension": "拥挤",
+          "weight": 2.0
+        },
+        {
+          "element": "Bouncer",
+          "dimension": "安逸",
+          "weight": 1.5
+        }
+      ],
+      "interactions": [
+        {
+          "trigger": {
+            "安逸": ">3"
+          },
+          "effect": {
+            "安逸": "-1"
+          },
+          "duration": 2,
+          "reward": {}
+        }
+      ]
+    },
+    {
+      "id": "ZZGen",
+      "range": 2,
+      "rules": [
+        {
+          "element": "Wine",
+          "dimension": "酒意",
+          "weight": 3.0
+        }
+      ],
+      "interactions": []
+    }
+  ]
+}

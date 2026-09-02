@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <RootNamespace>AtmosphereKernel.Console</RootNamespace>
+    <AssemblyName>AtmosphereKernel.Console</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 本机无 .NET Framework 4.8 targeting pack 时提供编译引用 -->
+    <PackageReference Include="EmbedIO" Version="3.5.2" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AtmosphereKernel.Core\AtmosphereKernel.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 静态前端（Three.js + 页面）随构建复制到输出目录 wwwroot -->
+    <Content Include="wwwroot\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

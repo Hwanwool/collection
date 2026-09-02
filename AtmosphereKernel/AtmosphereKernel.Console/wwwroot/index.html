@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AtmosphereKernel 酒馆氛围</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="scene"></div>
+
+<!-- 画面顶部收益徽章：关卡收益字典分键展示（空字典显示“收益 0”），随快照刷新 -->
+<div id="turnover-badge">收益 0</div>
+
+<!-- 右上角交互标签列：顾客触发交互时弹签提示（2 秒自动关闭，新签置底） -->
+<div id="toast-stack"></div>
+
+<!-- 左侧按钮面板：热力层显隐（单元 3）/ 播放控制（单元 7）/ 管理表单（单元 6）逐单元填充 -->
+<div id="panel">
+    <h1>酒馆氛围</h1>
+    <div class="section">
+        <button id="btn-reset-view" class="btn">重置视角</button>
+    </div>
+    <div class="section">
+        <div class="section-title">控制</div>
+        <button id="btn-play" class="btn">播放</button>
+        <button id="btn-preset" class="btn">预设（标记预设段）</button>
+        <button id="btn-recover" class="btn">恢复（执行重置）</button>
+        <div class="mg-row">
+            <button id="btn-mode-play" class="btn small">游玩模式</button>
+            <button id="btn-mode-edit" class="btn small">编辑模式</button>
+        </div>
+        <div class="mg-empty" id="mode-tip">编辑模式：可自由编辑并保存关卡；游玩模式：仅加载关卡与放置元素/产生器</div>
+    </div>
+    <div class="section" id="heat-buttons"></div>
+    <div class="section">
+        <div class="section-title">管理</div>
+        <details id="mg-level" open>
+            <summary>关卡</summary>
+            <div class="mg-row">
+                <input id="mg-lname" type="text" placeholder="新关卡名" class="inp">
+                <button id="btn-level-save" class="btn small">保存关卡</button>
+            </div>
+            <div class="mg-empty">保存当前编辑状态为关卡文件；点「加载」重建该关卡（顾客回初始、营业额从 0 开始）</div>
+            <div id="level-list" class="mg-list"></div>
+        </details>
+        <details id="mg-size">
+            <summary>地图大小</summary>
+            <div class="mg-row">
+                <input id="mg-w" type="number" min="5" max="100" placeholder="宽" class="inp">
+                <span class="mg-txt">×</span>
+                <input id="mg-h" type="number" min="5" max="100" placeholder="高" class="inp">
+                <button id="btn-mapsize" class="btn small">调整</button>
+            </div>
+            <div class="mg-empty" id="mg-size-cur">当前 30×30；调整后板面清空：产生器注册保留、元素与顾客移入池，供重新放置</div>
+        </details>
+        <details id="mg-kernel">
+            <summary>维度卷积核</summary>
+            <div class="mg-row">
+                <select id="mg-kdim" class="inp sel"></select>
+            </div>
+            <div class="mg-empty" id="mg-kernel-cur">选择维度查看当前卷积核</div>
+            <div class="mg-row">
+                <input id="mg-karr" type="text" placeholder="核数组 逗号分隔 如 1,1,1,1,1,1,1,1,1" class="inp">
+            </div>
+            <div class="mg-row">
+                <button id="btn-kernel-set" class="btn small">修改核</button>
+                <button id="btn-kernel-reset" class="btn small">重置默认核</button>
+            </div>
+            <div class="mg-empty">核为行优先扁平数组，长度须为奇数平方（3×3 核 = 9 个）；修改立即生效，随 level save 保存进关卡</div>
+        </details>
+        <details id="mg-cust">
+            <summary>顾客</summary>
+            <div class="mg-row">
+                <input id="mg-cr" type="number" min="1" value="5" placeholder="半径" class="inp">
+                <input id="mg-cs" type="number" min="1" value="1" placeholder="停滞" class="inp">
+            </div>
+            <div class="mg-row">
+                <input id="mg-cvd" list="dl-dims" placeholder="维度" class="inp">
+                <input id="mg-cvv" type="number" step="any" placeholder="值" class="inp">
+                <button id="btn-vec-add" class="btn small">＋</button>
+            </div>
+            <div id="vec-preview" class="mg-list"></div>
+            <button id="btn-cust-add" class="btn small">添加顾客</button>
+            <div id="cust-list" class="mg-list"></div>
+            <div class="mg-empty" id="cust-pool-title">回收池（mapsize 清板时顾客移入，点「放置」回地图）</div>
+            <div id="cust-pool-list" class="mg-list"></div>
+        </details>
+        <details id="mg-gen">
+            <summary>产生器</summary>
+            <div class="mg-row mg-edit-only">
+                <input id="mg-gid" type="text" placeholder="id" class="inp">
+                <input id="mg-gr" type="number" min="1" value="2" placeholder="range" class="inp">
+            </div>
+            <div class="mg-row mg-edit-only">
+                <input id="mg-gel" list="dl-elements" placeholder="元素名" class="inp">
+                <input id="mg-gdim" list="dl-dims" placeholder="维度" class="inp">
+                <input id="mg-gw" type="number" min="1" placeholder="权重" class="inp">
+                <button id="btn-rule-add" class="btn small">＋</button>
+            </div>
+            <div id="rule-preview" class="mg-list mg-edit-only"></div>
+            <button id="btn-gen-add" class="btn small mg-edit-only">注册产生器</button>
+            <datalist id="dl-elements"></datalist>
+            <datalist id="dl-dims"></datalist>
+            <div class="mg-row">
+                <select id="mg-gen-sel" class="inp sel"></select>
+            </div>
+            <button id="btn-gen-place" class="btn small">放置</button>
+            <div class="mg-row mg-edit-only">
+                <input id="mg-grange" type="number" min="1" placeholder="新 range" class="inp">
+                <button id="btn-gen-range" class="btn small">改范围</button>
+            </div>
+            <div class="mg-row mg-edit-only">
+                <span class="mg-label">触发</span>
+                <input id="mg-th-dim" list="dl-dims" placeholder="维度" class="inp">
+                <input id="mg-th-val" type="text" placeholder="条件 如 <-5" class="inp">
+                <button id="btn-th-add" class="btn small">＋</button>
+            </div>
+            <div id="th-preview" class="mg-list mg-edit-only"></div>
+            <div class="mg-row mg-edit-only">
+                <span class="mg-label">影响</span>
+                <input id="mg-ef-dim" list="dl-dims" placeholder="维度" class="inp">
+                <input id="mg-ef-val" type="text" placeholder="效果 如 >音乐" class="inp">
+                <button id="btn-ef-add" class="btn small">＋</button>
+            </div>
+            <div id="ef-preview" class="mg-list mg-edit-only"></div>
+            <div class="mg-row mg-edit-only">
+                <span class="mg-label">收益</span>
+                <input id="mg-rw-name" type="text" placeholder="收益名 如 turnover" class="inp">
+                <input id="mg-rw-val" type="number" min="0" step="1" placeholder="数值 如 80" class="inp">
+                <button id="btn-rw-add" class="btn small">＋</button>
+            </div>
+            <div id="rw-preview" class="mg-list mg-edit-only"></div>
+            <div class="mg-row mg-edit-only">
+                <input id="mg-gh2" type="number" min="1" value="4" placeholder="帧数" class="inp">
+                <input id="mg-scheme-id" type="text" placeholder="方案id 可选" class="inp">
+                <button id="btn-gen-scheme" class="btn small">加方案</button>
+            </div>
+            <div id="gen-list" class="mg-list"></div>
+        </details>
+        <details id="mg-ele">
+            <summary>地格元素</summary>
+            <div class="mg-row">
+                <input id="mg-ex" type="number" min="0" max="29" placeholder="X" class="inp">
+                <input id="mg-ey" type="number" min="0" max="29" placeholder="Y" class="inp">
+                <button id="btn-ele-pick" class="btn small">选择格子</button>
+            </div>
+            <div class="mg-empty">点「选择格子」在地图上左键选定地格，加载该格元素；下方列表可直接改数量/改名，自动同步</div>
+            <div id="ele-list" class="mg-list"></div>
+            <div class="mg-row">
+                <input id="mg-ee" type="text" list="dl-elements" placeholder="元素名" class="inp">
+                <input id="mg-eq" type="number" min="1" value="1" placeholder="数量" class="inp">
+                <button id="btn-ele-add" class="btn small">＋添加</button>
+            </div>
+            <div class="mg-empty" id="ele-pool-title">元素池（编辑=库存 / 游玩=关卡元素池），点「放置」回地图</div>
+            <div class="mg-row" id="inv-edit-row">
+                <input id="inv-name" type="text" list="dl-elements" placeholder="元素名" class="inp">
+                <input id="inv-qty" type="number" placeholder="数量（负数=减少）" class="inp">
+                <button id="btn-inv-apply" class="btn small">调整库存</button>
+            </div>
+            <div id="ele-pool-list" class="mg-list"></div>
+        </details>
+    </div>
+    <div id="status">连接中…</div>
+</div>
+
+<!-- 交互倒计时浮层（单元 4 增强：顾客交互中显示剩余帧，跟随 3D 投影位置） -->
+<div id="cd-timers"></div>
+
+<!-- 实体详情卡（单元 4）：点击顾客/产生器柱体弹出 -->
+<div id="detail-card">
+    <div class="dc-head">
+        <button class="dc-close" id="dc-close" title="关闭">×</button>
+    </div>
+    <div id="dc-body"></div>
+</div>
+
+<!-- 底部日志区：单帧执行文字反馈（单元 5 填充） -->
+<div id="logbar">
+    <div class="log-header">运行日志</div>
+    <div id="loglist"></div>
+</div>
+
+<script src="js/three.min.js"></script>
+<script src="js/OrbitControls.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
