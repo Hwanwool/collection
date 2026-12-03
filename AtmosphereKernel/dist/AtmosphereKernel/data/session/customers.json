@@ -1,21 +1,20 @@
 {
   "Earnings": {
-    "营业额": 866.0,
-    "尿迹": 3.0
+    "营业额": 145.0
   },
-  "Turnover": 866.0,
+  "Turnover": 145.0,
   "Customers": [
     {
       "Id": "C1",
-      "X": 0,
+      "X": 3,
       "Y": 4,
       "InitX": 9,
       "InitY": 9,
       "Radius": 5,
       "Vector": {
         "拥挤": -5.0,
-        "纵饮": 6.00257635,
-        "释放": 2.24295068
+        "纵饮": 6.7,
+        "释放": 9.3
       },
       "InitVector": {
         "拥挤": -5.0,
@@ -26,22 +25,22 @@
       "TargetX": null,
       "TargetY": null,
       "StallFrames": null,
-      "InteractionId": "立式桌台",
-      "InteractionSchemeIndex": 0,
-      "InteractionRemaining": 1,
+      "InteractionId": null,
+      "InteractionSchemeIndex": null,
+      "InteractionRemaining": null,
       "PendingStall": null
     },
     {
       "Id": "C2",
-      "X": 1,
-      "Y": 9,
+      "X": 0,
+      "Y": 0,
       "InitX": 9,
       "InitY": 9,
       "Radius": 4,
       "Vector": {
         "拥挤": -3.0,
-        "纵饮": 5.831668,
-        "释放": 2.06276774
+        "纵饮": 2.69999981,
+        "释放": 9.3
       },
       "InitVector": {
         "拥挤": -3.0,
@@ -59,15 +58,15 @@
     },
     {
       "Id": "C3",
-      "X": 0,
-      "Y": 8,
+      "X": 3,
+      "Y": 3,
       "InitX": 9,
       "InitY": 9,
       "Radius": 4,
       "Vector": {
         "拥挤": -4.0,
-        "纵饮": 5.837654,
-        "释放": 5.43727
+        "纵饮": 6.0,
+        "释放": 7.0
       },
       "InitVector": {
         "拥挤": -4.0,
@@ -75,25 +74,25 @@
         "释放": 0.0
       },
       "Speed": 2,
-      "TargetX": null,
-      "TargetY": null,
+      "TargetX": 3,
+      "TargetY": 1,
       "StallFrames": null,
       "InteractionId": null,
       "InteractionSchemeIndex": null,
       "InteractionRemaining": null,
-      "PendingStall": 1
+      "PendingStall": null
     },
     {
       "Id": "C4",
-      "X": 1,
-      "Y": 9,
+      "X": 9,
+      "Y": 5,
       "InitX": 9,
       "InitY": 9,
       "Radius": 5,
       "Vector": {
         "拥挤": -3.0,
-        "纵饮": 1.49129212,
-        "释放": 3.70374775
+        "纵饮": 4.7,
+        "释放": 9.3
       },
       "InitVector": {
         "拥挤": -3.0,
@@ -111,15 +110,15 @@
     },
     {
       "Id": "C5",
-      "X": 1,
-      "Y": 9,
+      "X": 3,
+      "Y": 3,
       "InitX": 9,
       "InitY": 9,
       "Radius": 5,
       "Vector": {
         "拥挤": -5.0,
-        "纵饮": 0.6339264,
-        "释放": 4.358035
+        "纵饮": 5.7,
+        "释放": 9.3
       },
       "InitVector": {
         "拥挤": -5.0,
@@ -127,8 +126,8 @@
         "释放": 0.0
       },
       "Speed": 2,
-      "TargetX": null,
-      "TargetY": null,
+      "TargetX": 3,
+      "TargetY": 1,
       "StallFrames": null,
       "InteractionId": null,
       "InteractionSchemeIndex": null,
@@ -137,15 +136,15 @@
     },
     {
       "Id": "C6",
-      "X": 1,
-      "Y": 9,
+      "X": 4,
+      "Y": 0,
       "InitX": 9,
       "InitY": 9,
       "Radius": 5,
       "Vector": {
         "拥挤": -4.0,
-        "纵饮": 6.84304667,
-        "释放": 2.4795506
+        "纵饮": 9.0,
+        "释放": 7.0
       },
       "InitVector": {
         "拥挤": -4.0,
@@ -156,22 +155,22 @@
       "TargetX": null,
       "TargetY": null,
       "StallFrames": null,
-      "InteractionId": null,
-      "InteractionSchemeIndex": null,
-      "InteractionRemaining": null,
+      "InteractionId": "主吧台",
+      "InteractionSchemeIndex": 1,
+      "InteractionRemaining": 3,
       "PendingStall": null
     },
     {
       "Id": "C7",
-      "X": 5,
-      "Y": 1,
+      "X": 8,
+      "Y": 9,
       "InitX": 9,
       "InitY": 9,
       "Radius": 6,
       "Vector": {
         "拥挤": -6.0,
-        "纵饮": 2.50101328,
-        "释放": 0.4950382
+        "纵饮": 4.3,
+        "释放": 2.7
       },
       "InitVector": {
         "拥挤": -6.0,
@@ -179,8 +178,8 @@
         "释放": 0.0
       },
       "Speed": 2,
-      "TargetX": 8,
-      "TargetY": 2,
+      "TargetX": null,
+      "TargetY": null,
       "StallFrames": null,
       "InteractionId": null,
       "InteractionSchemeIndex": null,
@@ -189,15 +188,15 @@
     },
     {
       "Id": "C8",
-      "X": 0,
+      "X": 8,
       "Y": 3,
       "InitX": 9,
       "InitY": 9,
       "Radius": 6,
       "Vector": {
         "拥挤": -5.0,
-        "纵饮": 4.33279848,
-        "释放": 1.90388322
+        "纵饮": 5.3,
+        "释放": 2.7
       },
       "InitVector": {
         "拥挤": -5.0,
@@ -205,8 +204,8 @@
         "释放": 0.0
       },
       "Speed": 1,
-      "TargetX": null,
-      "TargetY": null,
+      "TargetX": 3,
+      "TargetY": 1,
       "StallFrames": null,
       "InteractionId": null,
       "InteractionSchemeIndex": null,
@@ -215,15 +214,15 @@
     },
     {
       "Id": "C9",
-      "X": 3,
-      "Y": 6,
+      "X": 5,
+      "Y": 9,
       "InitX": 9,
       "InitY": 9,
       "Radius": 6,
       "Vector": {
         "拥挤": -7.0,
-        "纵饮": 0.954331934,
-        "释放": 3.144334
+        "纵饮": 6.3,
+        "释放": 2.7
       },
       "InitVector": {
         "拥挤": -7.0,
@@ -231,33 +230,7 @@
         "释放": 0.0
       },
       "Speed": 2,
-      "TargetX": null,
-      "TargetY": null,
-      "StallFrames": null,
-      "InteractionId": null,
-      "InteractionSchemeIndex": null,
-      "InteractionRemaining": null,
-      "PendingStall": 1
-    },
-    {
-      "Id": "C10",
-      "X": 6,
-      "Y": 9,
-      "InitX": 9,
-      "InitY": 9,
-      "Radius": 7,
-      "Vector": {
-        "拥挤": -6.0,
-        "纵饮": 2.48170614,
-        "释放": 2.68505383
-      },
-      "InitVector": {
-        "拥挤": -6.0,
-        "纵饮": 10.0,
-        "释放": 0.0
-      },
-      "Speed": 1,
-      "TargetX": 4,
+      "TargetX": 1,
       "TargetY": 9,
       "StallFrames": null,
       "InteractionId": null,
@@ -266,23 +239,23 @@
       "PendingStall": null
     },
     {
-      "Id": "C11",
-      "X": 3,
-      "Y": 6,
+      "Id": "C10",
+      "X": 0,
+      "Y": 2,
       "InitX": 9,
       "InitY": 9,
       "Radius": 7,
       "Vector": {
-        "拥挤": -8.0,
-        "纵饮": 3.696897,
-        "释放": 3.62243271
+        "拥挤": -6.0,
+        "纵饮": 7.3,
+        "释放": 2.7
       },
       "InitVector": {
-        "拥挤": -8.0,
-        "纵饮": 12.0,
+        "拥挤": -6.0,
+        "纵饮": 10.0,
         "释放": 0.0
       },
-      "Speed": 2,
+      "Speed": 1,
       "TargetX": null,
       "TargetY": null,
       "StallFrames": null,
@@ -290,6 +263,32 @@
       "InteractionSchemeIndex": null,
       "InteractionRemaining": null,
       "PendingStall": 1
+    },
+    {
+      "Id": "C11",
+      "X": 2,
+      "Y": 7,
+      "InitX": 9,
+      "InitY": 9,
+      "Radius": 7,
+      "Vector": {
+        "拥挤": -8.0,
+        "纵饮": 5.7,
+        "释放": 6.3
+      },
+      "InitVector": {
+        "拥挤": -8.0,
+        "纵饮": 12.0,
+        "释放": 0.0
+      },
+      "Speed": 2,
+      "TargetX": 2,
+      "TargetY": 8,
+      "StallFrames": null,
+      "InteractionId": null,
+      "InteractionSchemeIndex": null,
+      "InteractionRemaining": null,
+      "PendingStall": null
     }
   ]
 }

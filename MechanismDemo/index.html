@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MechanismDemo</title>
+    <base href="/" />
+    <link rel="stylesheet" href="css/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link href="MechanismDemo.styles.css" rel="stylesheet" />
+    <link rel="stylesheet" href="lib/katex/katex.min.css" />   <!-- 调合公式渲染（本地资源，离线圈内） -->
+</head>
+
+<body>
+    <div id="app">
+        <svg class="loading-progress">
+            <circle r="40%" cx="50%" cy="50%" />
+            <circle r="40%" cx="50%" cy="50%" />
+        </svg>
+        <div class="loading-progress-text"></div>
+    </div>
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">🗙</a>
+    </div>
+    <script src="js/waveDisplay.js"></script>
+    <script src="js/waveHost.js"></script>
+    <script src="js/homeTextSync.js"></script>
+    <script src="js/homeScore.js"></script>   <!-- 游戏历史（需求九）：localStorage Top5 -->
+    <script src="lib/katex/katex.min.js"></script>
+    <script src="lib/katex/contrib/auto-render.min.js"></script>
+<script>
+    // KaTeX 渲染包装（auto-render 缺省定界不含行内单 $，公式区小注需要）:
+    // 扩展定界 = display $$ / 行内 $ + 数学括号两式；throwOnError:false = 解析失败降级红色提示不抛中断
+    window.homeKatexRender = function (el) {
+        renderMathInElement(el, {
+            delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '\\[', right: '\\]', display: true },
+                { left: '$', right: '$', display: false },
+                { left: '\\(', right: '\\)', display: false }
+            ],
+            throwOnError: false
+        });
+    };
+</script>
+    <script src="_framework/blazor.webassembly.js"></script>
+</body>
+
+</html>

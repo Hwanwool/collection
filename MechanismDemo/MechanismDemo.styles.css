@@ -1,0 +1,857 @@
+/* /Components/WaveDisplay.razor.rz.scp.css */
+.wd-host[b-d52e4krjw0] {
+    position: relative;
+    width: 100%;
+    height: 100px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.wd-host canvas[b-d52e4krjw0] {
+    display: block;
+    /* 实际尺寸由 waveHost.js 按宿主宽度 + DPR 超采样显式设置（style px） */
+}
+
+.wd-empty[b-d52e4krjw0] {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9aa0a6;
+    font-size: 12px;
+    letter-spacing: .5px;
+    pointer-events: none;
+}
+
+/* —— 线色示意卡（覆盖波形框右下角内侧；行文由组件 Legend 参数渲染，色段由内核逐帧填实际轨色） —— */
+.wd-legend[b-d52e4krjw0] {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(222, 226, 230, .9);
+    background: rgba(255, 255, 255, .86);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+    color: #6c757d;
+    font-size: 12px;
+    line-height: 1.2;
+    pointer-events: none;
+}
+
+.wd-legend-row[b-d52e4krjw0] {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.wd-ls[b-d52e4krjw0] {
+    width: 16px;
+    height: 3px;
+    border-radius: 2px;
+    flex: none;
+}
+
+/* —— 暗色主题：边框 / 占位随系统暗色，与内核画布暗底（#1b1e24）一致 —— */
+@media (prefers-color-scheme: dark) {
+    .wd-host[b-d52e4krjw0] {
+        border-color: #2a2e37;
+        background: #1b1e24;
+    }
+
+    .wd-empty[b-d52e4krjw0] {
+        color: #9aa2af;
+    }
+
+    .wd-legend[b-d52e4krjw0] {
+        border-color: rgba(42, 46, 55, .9);
+        background: rgba(27, 30, 36, .86);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
+        color: #9aa2af;
+    }
+}
+/* /Pages/Home.razor.rz.scp.css */
+/* Home 演示页铺满：抵消 article 的 px-4 左右内边距（无断点差异，恒为 1.5rem） */
+.home-stage[b-u2itx8jhx0] {
+    margin: 0 -1.5rem;
+}
+
+/* ===== 块A / 块C（块C 排布完全模拟块A）：单栏纵向，行间 0 距 ===== */
+.block-a[b-u2itx8jhx0] {
+    display: flex;
+    flex-direction: column;
+}
+
+.block-c[b-u2itx8jhx0] {
+    display: flex;
+    flex-direction: column;
+    margin-top: 24px;          /* 块C 与块A 的间距（页面自上而下：块A → 块C → 块B） */
+}
+
+/* 块标题：左对齐、文本距块左缘 24px、与首行零间距 */
+.col-title[b-u2itx8jhx0] {
+    margin: 0 0 0 24px;
+}
+
+/* 标题旁展开/收起按钮：小字号、与标题文本同基线居中 */
+.col-title .btn[b-u2itx8jhx0] {
+    margin-left: 12px;
+    padding: 1px 10px;
+    font-size: 12px;
+    line-height: 1.6;
+    vertical-align: middle;
+}
+
+/* “比较差异”/块B 动作按钮/反向开关的开启态：实心主题蓝高亮（亮色 = #1a6bff，暗色见底部 media 块） */
+.col-title .btn.active[b-u2itx8jhx0],
+.block-b .btn.active[b-u2itx8jhx0],
+.mode-group .btn.active[b-u2itx8jhx0],
+.blend-bar .btn.active[b-u2itx8jhx0] {
+    color: #fff;
+    background-color: #1a6bff;
+    border-color: #1a6bff;
+}
+
+/* 行：纵向标签 | 波形 | 矩阵文本，组件间零间隙；行高 = 波形 100px（与 .wd-host 契约一致） */
+.row-x[b-u2itx8jhx0] {
+    display: flex;
+    height: 100px;
+}
+
+/* 波形宿主：外观由组件自身 .wd-host（100px 高 / 1px 圆角框 / 亮暗双主题壳）承担，
+   此处仅接管其在行内的弹性占宽与右侧 24px 外边距（有文本列行＝波形与文本列间距，
+   无文本列行（合成行）＝波形距块右缘间距） */
+.row-x[b-u2itx8jhx0]  .wd-host {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-right: 24px;
+}
+
+/* 纵向文本标签：横向固定宽、竖排、随行高拉伸居中 */
+.v-label[b-u2itx8jhx0] {
+    flex: none;
+    width: 34px;
+    writing-mode: vertical-rl;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    letter-spacing: .3em;
+}
+
+/* 矩阵文本列（比较显示支持）：宽度由 homeTextSync 渲染后实测同步（组内最长行 + 内距）；
+   内部 = f/A/B 三个纵向排序区（.pv-zone），区高 1:1:1 均分行高（行高 100px → 每区约 33px） */
+.param[b-u2itx8jhx0] {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    padding: 0 6px;            /* 文本列左右 6px 内距 */
+}
+
+/* 排序区：每条横向文本 = 屏内一组曲线参数（组序 = 绘制序，首组无撇号；比较 = 每区 2 条）；
+   内容超高时区自身滚动（≤2 条整显不滚，3+ 条滚动），三区滚动位置由 homeTextSync 脚本联动；
+   内容不足时垂直居中：首/末条 margin:auto（与 overflow 共存时安全，不会裁掉首行） */
+.pv-zone[b-u2itx8jhx0] {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    scrollbar-width: thin;
+    scrollbar-color: #c3c9d4 transparent;   /* 窄滚动条（亮色）；暗色见底部 media 块 */
+}
+
+.pv-zone[b-u2itx8jhx0]::-webkit-scrollbar {
+    width: 4px;
+}
+
+.pv-zone[b-u2itx8jhx0]::-webkit-scrollbar-thumb {
+    background: #c3c9d4;
+    border-radius: 2px;
+}
+
+.pv-zone[b-u2itx8jhx0]::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.pv-zone .pv-line[b-u2itx8jhx0] {
+    flex: none;
+    font-size: 12px;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.pv-zone .pv-line:first-child[b-u2itx8jhx0] {
+    margin-top: auto;
+}
+
+.pv-zone .pv-line:last-child[b-u2itx8jhx0] {
+    margin-bottom: auto;
+}
+
+/* ===== 块B ===== */
+.block-b[b-u2itx8jhx0] {
+    display: flex;
+    gap: 8px;
+    margin: 16px 24px 0;       /* 与块C 上距 16px；左右各距页面边缘 24px */
+}
+
+/* ===== 块D：通用动作内容容器（需求六起仅存在于底部面板 .sheet-scroll 内；
+   行与块A/块C 同几何（行顶格横贯：v-label 34px 起、波形右缘距视口 24px ——
+   与主区屏左右缘完全对齐）；标题/控件/占位文本以 24px 缩进与块B 同缘） ===== */
+.block-d[b-u2itx8jhx0] {
+    margin: 0;                 /* 容器顶 = 面板顶（内容贴面板顶、无上距，peek 露首行即标题行）；横向不缩进（对齐职责下放子元素） */
+}
+
+/* 调合标题行：候选名 + 展开三行 + 调和模式组（提纯/全部混合，需求七 单元 3）；
+   模式钮多 → flex 换行兑底（窄窗时组折行），组内按钮紧凑 */
+.mix-title[b-u2itx8jhx0] {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    row-gap: 6px;
+    gap: 12px;
+    margin: 0 0 8px 24px;
+}
+
+.mode-group[b-u2itx8jhx0] {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.mode-group .btn[b-u2itx8jhx0] {
+    padding: 1px 8px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.pick-name[b-u2itx8jhx0] {
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.mix-title .btn[b-u2itx8jhx0] {
+    padding: 1px 10px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* 块D 内行：几何同主区（v-label 顶格 + 波形 margin-right 24 由全局 .row-x 规则承担），
+   无需额外覆写 —— 屏左右缘与块A/块C 完全重合 */
+
+/* 预期混合公式（KaTeX 渲染输出；色继承主题，无需暗色特化）：24px 缩进与控件同缘，超宽自身滚动 */
+.blend-formula[b-u2itx8jhx0] {
+    margin: 12px 24px 0;
+    text-align: center;
+    overflow-x: auto;
+    font-size: 1.02rem;
+    line-height: 1.9;          /* display 公式上下留白 */
+}
+
+/* 公式区折叠开关行（需求七 单元 5）：屏组与 p 滑条之间，右对齐小按钮（与调酒钮同缘）；
+   折叠时按钮占位 → 面板高度稳定（公式为可选的展开内容） */
+.formula-toggle[b-u2itx8jhx0] {
+    display: flex;
+    justify-content: flex-end;
+    margin: 6px 24px 0;
+}
+
+/* 公式区随模式切换（单元 3）：小注 = 公式外中文/定义说明（不入 LaTeX 定界，颜色随主题） */
+.formula-note[b-u2itx8jhx0] {
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* 蒸馏滑条禁用（提纯模式 q0）：降透明 + 禁指针 */
+.blend-slider:disabled[b-u2itx8jhx0] {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+/* 添加比例 p 控件行：左命名 + 弹性进度条 + 值 + 三档按钮（左右 24px 缩进与块B 同缘） */
+.blend-bar[b-u2itx8jhx0] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 24px 0;
+    font-size: 13px;
+}
+
+.blend-bar .btn[b-u2itx8jhx0] {
+    padding: 1px 8px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* 进度条：轨道 = 条自身背景（填充比例 = 内联 linear-gradient 以 CSS 变量取色，亮/暗两套） */
+.blend-slider[b-u2itx8jhx0] {
+    --blend-fill: #1a6bff;
+    --blend-track: #e2e6ec;
+    flex: 1 1 auto;
+    min-width: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+}
+
+.blend-slider[b-u2itx8jhx0]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #1a6bff;
+    margin-top: -4px;          /* (6px 轨道高 - 14px 拇指高) / 2 垂直居中 */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+}
+
+.blend-slider[b-u2itx8jhx0]::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #1a6bff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+}
+
+.blend-val[b-u2itx8jhx0] {
+    min-width: 46px;
+    text-align: right;
+    font-size: 12px;
+}
+
+/* 调酒按钮：实心主题蓝（与块B active 同族）；p=0 禁用 = 灰（预期无值不可提交） */
+.blend-submit[b-u2itx8jhx0] {
+    display: flex;
+    justify-content: flex-end;
+    margin: 10px 24px 0;
+}
+
+.mix-btn[b-u2itx8jhx0] {
+    color: #fff;
+    background-color: #1a6bff;
+    border: 1px solid #1a6bff;
+}
+
+.mix-btn:hover:not(:disabled)[b-u2itx8jhx0] {
+    filter: brightness(1.1);
+}
+
+.mix-btn:disabled[b-u2itx8jhx0] {
+    background-color: #a9b2bf;
+    border-color: #a9b2bf;
+    cursor: not-allowed;
+}
+
+.mix-pending[b-u2itx8jhx0] {
+    margin: 0 0 0 24px;
+    font-size: 14px;
+}
+
+/* ===== 右侧页签 + 滑出窗口（单元 3：fixed 覆盖层，滚动不动） ===== */
+
+/* ===== 共享捕获层（需求六：右窗 / 底部面板共用；全屏透明，覆盖层自身 z 更高不受拦） =====
+   右窗开：点窗口外任意处收起（side-panel/页签层序更高不拦）；底部面板全开：点面板外任意处
+   （含面板之上区域）收回 peek（面板 z 更高不拦）。自身透明不压暗，层序 25 < 30/40 */
+.backdrop[b-u2itx8jhx0] {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 25;
+    display: none;
+}
+
+.backdrop.on[b-u2itx8jhx0] {
+    display: block;
+}
+
+/* 滑出窗口：宽 = 视口 2/3（左缘在 1/3 处）、上下撑满；
+   收缩态 translateX(100%) 藏于视口右缘外，展开态滑入，0.25s 过渡 */
+.side-panel[b-u2itx8jhx0] {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 33.3333vw;
+    width: 66.6667vw;
+    z-index: 30;
+    padding: 24px 28px;
+    display: flex;              /* 标题固定 + 内容滚动区自适应余高（酒桶/抽屉通用） */
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border-left: 1px solid #e5e8ee;
+    box-shadow: -12px 0 24px rgba(0, 0, 0, .14);
+    transform: translateX(100%);
+    transition: transform .25s ease;
+}
+
+.side-panel.open[b-u2itx8jhx0] {
+    transform: none;
+}
+
+.side-panel > .panel-title[b-u2itx8jhx0] {
+    flex: none;
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+}
+
+.side-panel p[b-u2itx8jhx0] {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* 页签：fixed 竖排窄条，平时贴视口右缘（上下排布，各自 top）；
+   窗口展开（.dock-open）后随窗口贴其左缘内侧，圆角方向同步翻转 */
+.tab[b-u2itx8jhx0] {
+    position: fixed;
+    right: 0;
+    z-index: 40;
+    width: 30px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    color: #fff;
+    border-radius: 6px 0 0 6px;
+    transition: right .25s ease, border-radius .25s ease, filter .15s ease;
+}
+
+/* 偏色（亮色）：酒桶红陶 / 抽屉暗金 */
+.tab-barrel[b-u2itx8jhx0] {
+    top: 144px;
+    background: #b4634a;
+}
+
+.tab-drawer[b-u2itx8jhx0] {
+    top: 216px;
+    background: #a8842f;
+}
+
+.tab:hover[b-u2itx8jhx0] {
+    filter: brightness(1.1);
+}
+
+.tab.active[b-u2itx8jhx0] {
+    filter: brightness(1.18);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35);   /* 激活页签描边 */
+}
+
+.dock-open .tab[b-u2itx8jhx0] {
+    right: calc(66.6667vw - 30px);
+    border-radius: 0 6px 6px 0;
+}
+
+/* ===== 窗口内容滚动区：占标题以下全部余高，内容超高时纵向滚动（自适应高度） ===== */
+.panel-scroll[b-u2itx8jhx0] {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #c3c9d4 transparent;
+}
+
+.panel-scroll[b-u2itx8jhx0]::-webkit-scrollbar {
+    width: 6px;
+}
+
+.panel-scroll[b-u2itx8jhx0]::-webkit-scrollbar-thumb {
+    background: #c3c9d4;
+    border-radius: 3px;
+}
+
+.panel-scroll[b-u2itx8jhx0]::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ===== 酒桶波形块卡（候选配方块；懒构造 = razor @if 承载，content-visibility = 仅绘制视口内卡，b4） ===== */
+.liquor-card[b-u2itx8jhx0] {
+    flex: none;
+    background: #fbfcfe;
+    border: 1px solid #e5e8ee;
+    border-radius: 8px;
+    padding: 10px 14px 12px;
+    cursor: pointer;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 150px;   /* 首帧未绘占位高（合成态行）；展开态更高由浏览器自动校准 */
+}
+
+/* 选中态：主题蓝描边（互斥恒一 = 恰一卡带 selected） */
+.liquor-card.selected[b-u2itx8jhx0] {
+    border-color: #1a6bff;
+    box-shadow: inset 0 0 0 1px #1a6bff;
+}
+
+.liquor-head[b-u2itx8jhx0] {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 6px;
+}
+
+.liquor-head h3[b-u2itx8jhx0] {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+/* 卡内行波形：距卡右缘 0（主区“波形距块右缘 24px”规则仅主区需要，卡内由 padding 收边） */
+.liquor-card .row-x[b-u2itx8jhx0]  .wd-host {
+    margin-right: 0;
+}
+
+/* ===== 酒桶标签组（需求八 单元 2）：手风琴组头 = 标签名 + 计数 + 箭头；默认全折、组体懒构造 ===== */
+.tag-group[b-u2itx8jhx0] {
+    flex: none;
+}
+
+.tag-group-head[b-u2itx8jhx0],
+.tag-ref-head[b-u2itx8jhx0] {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 10px;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: inherit;                 /* 跟随主题正文色（bootstrap CSS 变量经 body 传导） */
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tag-group-head:hover[b-u2itx8jhx0],
+.tag-ref-head:hover[b-u2itx8jhx0] {
+    background: rgba(26, 107, 255, .06);   /* 主题蓝淡染（亮色） */
+    border-color: #e5e8ee;
+}
+
+/* 附组引用行（需求八 单元 3）：组体尾，紧贴主卡列表 —— 行头（酒名 + 主组提示 + 箭头），展开 = 就地迷你合成预览 */
+.tag-refs[b-u2itx8jhx0] {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 10px 10px;
+}
+
+.tag-ref-head[b-u2itx8jhx0] {
+    padding: 4px 6px;
+    border-radius: 6px;
+}
+
+.tag-ref-name[b-u2itx8jhx0] {
+    font-size: .88rem;
+}
+
+.tag-ref-arrow[b-u2itx8jhx0] {
+    margin-left: auto;
+    font-size: .72rem;
+}
+
+.tag-group-name[b-u2itx8jhx0] {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.tag-group-count[b-u2itx8jhx0] {
+    font-size: .85rem;
+}
+
+.tag-group-arrow[b-u2itx8jhx0] {
+    margin-left: auto;
+    font-size: .8rem;
+}
+
+/* 暗色：窗口底与画布暗壳同族（页面底 #12141a 略深 → 窗口面板略亮）；页签偏色加深 */
+@media (prefers-color-scheme: dark) {
+    .side-panel[b-u2itx8jhx0] {
+        background: #1b1e24;
+        border-left-color: #2a2e37;
+        box-shadow: -12px 0 24px rgba(0, 0, 0, .55);
+    }
+
+    .tab-barrel[b-u2itx8jhx0] {
+        background: #7e4235;
+    }
+
+    .tab-drawer[b-u2itx8jhx0] {
+        background: #6e5b22;
+    }
+
+    .col-title .btn.active[b-u2itx8jhx0],
+    .block-b .btn.active[b-u2itx8jhx0],
+    .mode-group .btn.active[b-u2itx8jhx0],
+    .blend-bar .btn.active[b-u2itx8jhx0] {
+        background-color: #5ea6ff;
+        border-color: #5ea6ff;
+    }
+
+    .pv-zone[b-u2itx8jhx0] {
+        scrollbar-color: #4a5160 transparent;
+    }
+
+    .pv-zone[b-u2itx8jhx0]::-webkit-scrollbar-thumb {
+        background: #4a5160;
+    }
+
+    .panel-scroll[b-u2itx8jhx0] {
+        scrollbar-color: #4a5160 transparent;
+    }
+
+    .panel-scroll[b-u2itx8jhx0]::-webkit-scrollbar-thumb {
+        background: #4a5160;
+    }
+
+    .liquor-card[b-u2itx8jhx0] {
+        background: #171b21;
+        border-color: #2a2e37;
+    }
+
+    .liquor-card.selected[b-u2itx8jhx0] {
+        border-color: #5ea6ff;
+        box-shadow: inset 0 0 0 1px #5ea6ff;
+    }
+
+    .tag-group-head:hover[b-u2itx8jhx0] {
+        background: rgba(94, 166, 255, .12);   /* 主题蓝淡染（暗色） */
+        border-color: #2a2e37;
+    }
+
+    .tag-ref-head:hover[b-u2itx8jhx0] {
+        background: rgba(94, 166, 255, .12);
+        border-color: #2a2e37;
+    }
+
+    .blend-slider[b-u2itx8jhx0] {
+        --blend-fill: #5ea6ff;
+        --blend-track: #2a2e37;
+    }
+
+    .blend-slider[b-u2itx8jhx0]::-webkit-slider-thumb {
+        border-color: #5ea6ff;
+    }
+
+    .blend-slider[b-u2itx8jhx0]::-moz-range-thumb {
+        border-color: #5ea6ff;
+    }
+
+    .mix-btn[b-u2itx8jhx0] {
+        background-color: #5ea6ff;
+        border-color: #5ea6ff;
+    }
+
+    .mix-btn:disabled[b-u2itx8jhx0] {
+        background-color: #59616e;
+        border-color: #59616e;
+    }
+}
+
+/* ===== 底部动作面板（需求六：块D 迁出文档流 —— 底缘滑出 bottom sheet） =====
+   fixed 全宽；无把手元素 —— 顶部即内容（正常排版）；收起态下滑只露内容首行（48px = peek，
+   标题行文字探出）；peek 态首行上覆 .sheet-peek-cover（隐形捕获层）= 点击 ToggleSheet 展开；
+   点面板外部 = 收回 peek；全开高度随内容自适应（全部内容默认可见，不裁剪），
+   超高 = max-height 上限内滚（.sheet-scroll，波形行不压缩）；亮暗与侧窗同族；
+   层序 30 与 side-panel 同级（互斥接线后不同时开） */
+.bottom-sheet[b-u2itx8jhx0] {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: auto;
+    max-height: calc(100vh - 24px);   /* 防御上限：面板顶至少距视口顶 24px，内容超高内滚 */
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-top: 1px solid #e5e8ee;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -12px 24px rgba(0, 0, 0, .14);
+    transform: translateY(calc(100% - 48px));   /* peek：内容首行（标题行）露出视口 */
+    transition: transform .25s ease;
+}
+
+.bottom-sheet.open[b-u2itx8jhx0] {
+    transform: none;
+}
+
+/* peek 捕获层：absolute 贴面板顶、高 = peek 露出量（48px），盖住内容首行承接点击；
+   仅 .on（peek 态）显示 —— 全开隐藏，不拦首行上真实控件（展开三行钮等）交互 */
+.sheet-peek-cover[b-u2itx8jhx0] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 48px;
+    z-index: 1;
+    display: none;
+    cursor: pointer;
+}
+
+.sheet-peek-cover.on[b-u2itx8jhx0] {
+    display: block;
+}
+
+.sheet-scroll[b-u2itx8jhx0] {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 0 16px;
+    scrollbar-width: thin;
+    scrollbar-color: #c3c9d4 transparent;
+}
+
+.sheet-scroll[b-u2itx8jhx0]::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sheet-scroll[b-u2itx8jhx0]::-webkit-scrollbar-thumb {
+    background: #c3c9d4;
+    border-radius: 3px;
+}
+
+.sheet-scroll[b-u2itx8jhx0]::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* 主体避让：动作真（面板在 DOM，peek 或全开）时主体内容可滚出覆盖区上缘不被遮；
+   :has 现代桌面浏览器支持（桌面优先布局）——全开面板高 = 内容自适应（上限视口高 - 24px），
+   故避让量取最坏情况（视口高）；peek = 内容首行露出量 48px + 底部余量 */
+.home-stage:has(.bottom-sheet)[b-u2itx8jhx0] {
+    padding-bottom: 72px;
+}
+
+.home-stage:has(.bottom-sheet.open)[b-u2itx8jhx0] {
+    padding-bottom: 100vh;
+}
+
+/* 底部面板暗色：与侧窗同族（页面底 #12141a 略深 → 面板略亮） */
+@media (prefers-color-scheme: dark) {
+    .bottom-sheet[b-u2itx8jhx0] {
+        background: #1b1e24;
+        border-top-color: #2a2e37;
+        box-shadow: 0 -12px 24px rgba(0, 0, 0, .55);
+    }
+
+    .sheet-scroll[b-u2itx8jhx0] {
+        scrollbar-color: #4a5160 transparent;
+    }
+    .sheet-scroll[b-u2itx8jhx0]::-webkit-scrollbar-thumb {
+        background: #4a5160;
+    }
+}
+
+/* ===== 游玩 HUD 右区 + 弹窗（需求九 单元 3）=====
+   块B 行右缘一体：总分 + 轮次 + 更换/提交（margin-left:auto 推右，其余沿用块B 按钮体系）；
+   弹窗 = 居中卡片、点外关闭、层序最高（z 60 > 页签 40 > 右窗/底部面板 30 > 共享 backdrop 25），
+   亮暗与侧窗同族（亮 #fff / 暗 #1b1e24） */
+.block-b-right[b-u2itx8jhx0] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.block-b-right .hud-score[b-u2itx8jhx0] {
+    font-size: 1.05rem;
+}
+
+.game-modal-wrap[b-u2itx8jhx0] {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    background: rgba(0, 0, 0, .45);
+}
+
+.game-modal[b-u2itx8jhx0] {
+    width: min(420px, calc(100vw - 48px));
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    padding: 20px 24px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #e5e8ee;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+}
+
+.modal-title[b-u2itx8jhx0] {
+    margin-bottom: 10px;
+    font-size: 1.25rem;
+}
+
+.modal-text[b-u2itx8jhx0] {
+    margin-bottom: 14px;
+}
+
+.modal-actions[b-u2itx8jhx0] {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.settle-total[b-u2itx8jhx0] {
+    font-size: 1.6rem;
+    font-family: var(--bs-font-monospace);
+    margin: 4px 0 12px;
+}
+
+.settle-log[b-u2itx8jhx0] {
+    margin-bottom: 12px;
+}
+
+.settle-row[b-u2itx8jhx0] {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 3px 0;
+    border-bottom: 1px dashed #e5e8ee;
+}
+
+.settle-rank[b-u2itx8jhx0] {
+    width: 18px;
+    flex: none;
+}
+
+.settle-time[b-u2itx8jhx0] {
+    margin-left: auto;
+}
+
+.modal-sub[b-u2itx8jhx0] {
+    margin: 10px 0 6px;
+    font-size: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    .game-modal[b-u2itx8jhx0] {
+        background: #1b1e24;
+        border-color: #2a2e37;
+    }
+
+    .settle-row[b-u2itx8jhx0] {
+        border-bottom-color: #2a2e37;
+    }
+}
